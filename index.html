@@ -1,0 +1,208 @@
+<!--  --><!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的個人簡介</title>
+    <!-- 引入 Font Awesome 圖示庫 (為了顯示 IG, FB 等圖示) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS reset: 清除瀏覽器預設邊距 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, '微軟正黑體', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* 漸層背景 */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background: white;
+            width: 100%;
+            max-width: 380px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px); /* 滑鼠移上去會微微浮起 */
+        }
+
+        .cover-photo {
+            height: 120px;
+            background: #a8edea;
+            background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+        }
+
+        .profile-img-container {
+            margin-top: -60px;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid white;
+            object-fit: cover;
+            background-color: #ddd; /* 圖片載入前的底色 */
+            transition: transform 0.3s; /* 增加一點互動效果 */
+        }
+
+        /* 讓照片連結滑過時也有效果 */
+        .photo-link:hover .profile-img {
+            transform: scale(1.05); /*稍微放大*/
+            border-color: #764ba2;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .job-title {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .bio {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            text-decoration: none;
+            font-size: 1rem; /* 確保字體大小一致 */
+        }
+
+        .btn-primary {
+            background-color: #764ba2;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #5d3b82;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #764ba2;
+            color: #764ba2;
+        }
+
+        .btn-outline:hover {
+            background-color: #f3eef8;
+        }
+
+        .social-links {
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-top: 1px solid #eee;
+        }
+
+        .social-links a {
+            color: #777;
+            font-size: 1.2rem;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #764ba2;
+        }
+        
+        /* 簡單的 JavaScript 互動效果 */
+        .liked {
+            color: #e74c3c !important; /* 愛心變紅色 */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-card">
+        <div class="cover-photo"></div>
+        
+        <div class="profile-img-container">
+            <!-- 修改這裡：用 <a> 標籤把 <img> 包起來，讓照片變成連結 -->
+            <a href="https://www.instagram.com/ka_thung_photography?igsh=dmFycm1lOTBwbjRr" target="_blank" class="photo-link">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="大頭照" class="profile-img">
+            </a>
+        </div>
+
+        <div class="content">
+            <h1 id="name">王楷翔</h1>
+            <div class="job-title">我喜歡拍照拍到肌腱炎</div>
+            <p class="bio">
+                很高興認識你！
+            </p>
+
+            <div class="buttons">
+                <button class="btn btn-primary" onclick="sayHello()">打招呼</button>
+                <button class="btn btn-outline" onclick="sayNo()">聯絡我</button>
+            </div>
+        </div>
+
+        <div class="social-links">
+            <a href="https://www.instagram.com/ka_thung_photography?igsh=dmFycm1lOTBwbjRr" target="_blank"><i class="fab fa-instagram"></i></a>
+            <!-- 點擊愛心會觸發 toggleLike -->
+            <a href="#" onclick="toggleLike(this)"><i class="fas fa-heart"></i></a>
+        </div>
+    </div>
+
+    <script>
+        // 這是 JavaScript 功能區
+        
+        function sayHello() {
+            // 維持你原本設定的自嘲打招呼
+            const name = document.getElementById('name').innerText;
+            alert(`你好！我是白癡`);
+        }
+
+        function sayNo() {
+            alert("哈哈 我不要");
+        }
+
+        function toggleLike(element) {
+            // 切換愛心的顏色
+            element.classList.toggle('liked');
+            
+            // 如果變紅了(liked)，顯示拒絕訊息
+            if (element.classList.contains('liked')) {
+                alert("謝謝你喜歡我 但我不喜歡你");
+            }
+        }
+    </script>
+</body>
+</html>
